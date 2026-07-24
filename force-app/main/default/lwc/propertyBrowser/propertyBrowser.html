@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="Property Listings" icon-name="standard:real_estate">
+        <div class="slds-p-horizontal_medium slds-p-bottom_small">
+            <lightning-combobox
+                name="contact"
+                label="Acting on behalf of"
+                placeholder="Select a contact"
+                options={contactOptions}
+                onchange={handleContactChange}
+            ></lightning-combobox>
+        </div>
+
+        <div class="scroll-box slds-p-horizontal_medium">
+            <template for:each={properties} for:item="prop">
+                <div key={prop.Id} class="property-card slds-box slds-m-bottom_small">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <div>
+                            <p class="slds-text-heading_small">{prop.Name}</p>
+                            <p class="slds-text-body_small">{prop.Street_Address__c}</p>
+                            <p class="slds-text-body_regular slds-text-color_success">
+                                <lightning-formatted-number
+                                    value={prop.Price__c}
+                                    format-style="currency"
+                                    currency-code="USD"
+                                ></lightning-formatted-number>
+                            </p>
+                        </div>
+                        <div class="slds-grid slds-align-middle">
+                            <lightning-button
+                                label="Favorite"
+                                icon-name="utility:favorite"
+                                data-id={prop.Id}
+                                onclick={handleFavorite}
+                                class="slds-m-right_x-small"
+                            ></lightning-button>
+                            <lightning-button
+                                label="Make Offer"
+                                variant="brand"
+                                data-id={prop.Id}
+                                onclick={toggleOfferForm}
+                            ></lightning-button>
+                        </div>
+                    </div>
+
+                    <template if:true={prop.isOfferOpen}>
+                        <div class="slds-box slds-theme_shade slds-m-top_small">
+                            <lightning-input
+                                type="number"
+                                label="Offer Amount"
+                                step="1"
+                                onchange={handleAmountChange}
+                            ></lightning-input>
+                            <lightning-input
+                                type="date"
+                                label="Target Close Date"
+                                onchange={handleDateChange}
+                                class="slds-m-top_x-small"
+                            ></lightning-input>
+                            <lightning-button
+                                label="Submit Offer"
+                                variant="success"
+                                data-id={prop.Id}
+                                onclick={submitOffer}
+                                class="slds-m-top_small"
+                            ></lightning-button>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
